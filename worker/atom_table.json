@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1",
+  "limits": {
+    "positivePowerMax": 220,
+    "netPowerMax": 180,
+    "weightDivisor": 14,
+    "originWeightFactor": 0.6,
+    "creditRatio": 0.4,
+    "creditRatioOfPositive": 0.3,
+    "creditAbsoluteMax": 40,
+    "minAtoms": 2,
+    "maxAtoms": 4,
+    "maxNameChars": 12,
+    "maxFlavorChars": 30
+  },
+  "behaviors": [
+    "projectile", "orbit", "flamethrower", "chain_lightning",
+    "frontal_slam", "passive_armor", "shield", "dash_trigger"
+  ],
+  "visualTags": ["orbit", "spark", "flame", "plate", "thruster", "magnet", "hammer", "beam"],
+  "atoms": {
+    "damage_mult":        { "baseline": 1.0, "step": 0.1,  "cost": 10, "min": 0.5,  "max": 2.5, "direction": "higher", "penaltyEligible": true,  "behaviors": ["*"] },
+    "attack_speed_mult":  { "baseline": 1.0, "step": 0.1,  "cost": 8,  "min": 0.5,  "max": 2.0, "direction": "higher", "penaltyEligible": true,  "behaviors": ["projectile","orbit","flamethrower","chain_lightning","frontal_slam"] },
+    "radius_mult":        { "baseline": 1.0, "step": 0.1,  "cost": 7,  "min": 0.4,  "max": 2.5, "direction": "higher", "penaltyEligible": true,  "behaviors": ["orbit","flamethrower","chain_lightning","frontal_slam","shield"] },
+    "cooldown_mult":      { "baseline": 1.0, "step": 0.1,  "cost": 8,  "min": 0.4,  "max": 1.6, "direction": "lower",  "penaltyEligible": true,  "behaviors": ["projectile","chain_lightning","frontal_slam","shield","dash_trigger"] },
+    "projectile_count":   { "baseline": 0,   "step": 1,    "cost": 18, "min": 0,    "max": 3,   "direction": "higher", "penaltyEligible": false, "behaviors": ["projectile"] },
+    "pierce":             { "baseline": 0,   "step": 1,    "cost": 14, "min": 0,    "max": 3,   "direction": "higher", "penaltyEligible": false, "behaviors": ["projectile"] },
+    "chain":              { "baseline": 0,   "step": 1,    "cost": 14, "min": 0,    "max": 3,   "direction": "higher", "penaltyEligible": false, "behaviors": ["chain_lightning","projectile"] },
+    "knockback_mult":     { "baseline": 1.0, "step": 0.1,  "cost": 4,  "min": 0.5,  "max": 3.0, "direction": "higher", "penaltyEligible": true,  "behaviors": ["*"] },
+    "armor_add":          { "baseline": 0,   "step": 2,    "cost": 6,  "min": -6,   "max": 14,  "direction": "higher", "penaltyEligible": true,  "behaviors": ["*"] },
+    "max_hp_add":         { "baseline": 0,   "step": 10,   "cost": 5,  "min": -30,  "max": 60,  "direction": "higher", "penaltyEligible": true,  "behaviors": ["*"] },
+    "move_speed_mult":    { "baseline": 1.0, "step": 0.05, "cost": 9,  "min": 0.6,  "max": 1.5, "direction": "higher", "penaltyEligible": true,  "behaviors": ["*"] },
+    "dash_cd_mult":       { "baseline": 1.0, "step": 0.05, "cost": 6,  "min": 0.5,  "max": 1.5, "direction": "lower",  "penaltyEligible": true,  "behaviors": ["*"] },
+    "pickup_range_mult":  { "baseline": 1.0, "step": 0.1,  "cost": 3,  "min": 0.8,  "max": 2.5, "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] },
+    "contact_damage_add": { "baseline": 0,   "step": 5,    "cost": 7,  "min": 0,    "max": 20,  "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] },
+    "burn_dps":           { "baseline": 0,   "step": 3,    "cost": 8,  "min": 0,    "max": 12,  "direction": "higher", "penaltyEligible": false, "behaviors": ["flamethrower","projectile"] },
+    "slow_pct":           { "baseline": 0,   "step": 10,   "cost": 7,  "min": 0,    "max": 40,  "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] },
+    "lifesteal_pct":      { "baseline": 0,   "step": 2,    "cost": 11, "min": 0,    "max": 8,   "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] },
+    "explode_on_kill":    { "baseline": 0,   "step": 5,    "cost": 8,  "min": 0,    "max": 25,  "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] },
+    "overload_bonus":     { "baseline": 1.0, "step": 0.1,  "cost": 6,  "min": 1.0,  "max": 2.0, "direction": "higher", "penaltyEligible": false, "behaviors": ["*"] }
+  }
+}
