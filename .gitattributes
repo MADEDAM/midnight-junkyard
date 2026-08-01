@@ -1,0 +1,20 @@
+# Unity YAML은 텍스트 머지가 사실상 불가능하다.
+# Project Settings > Editor > Asset Serialization: Force Text 를 반드시 설정할 것.
+*.unity   -merge=unityyamlmerge text
+*.prefab  -merge=unityyamlmerge text
+*.asset   -merge=unityyamlmerge text
+*.mat     -merge=unityyamlmerge text
+*.anim    -merge=unityyamlmerge text
+*.controller -merge=unityyamlmerge text
+
+# 바이너리
+*.png  binary
+*.jpg  binary
+*.psd  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.ttf  binary
+*.otf  binary
+
+* text=auto
